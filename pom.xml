@@ -137,13 +137,6 @@
         </dependency>
 
         <dependency>
-            <groupId>com.github.markhm</groupId>
-            <artifactId>mapbox-gl-style</artifactId>
-            <version>${mapbox-gl-style.version}</version>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson-version}</version>
@@ -225,7 +218,7 @@
         <dependency>
             <groupId>com.github.markhm</groupId>
             <artifactId>mapbox-gl-style</artifactId>
-            <version>1.10.1-SNAPSHOT</version>
+            <version>${mapbox-gl-style.version}</version>
             <scope>compile</scope>
         </dependency>
 
@@ -338,7 +331,6 @@
                     <execution>
                         <goals>
                             <goal>prepare-frontend</goal>
-                            <goal>build-frontend</goal>
                         </goals>
                     </execution>
                 </executions>
