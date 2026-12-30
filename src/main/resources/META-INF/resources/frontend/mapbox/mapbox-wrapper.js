@@ -65,7 +65,7 @@ class MapboxWrapper extends LitElement {
 
     initializeMap() {
         // to avoid the map being initialized twice
-        if (this.offsetWidth === 0) {
+        if (this.map) {
             return;
         }
 
@@ -88,6 +88,9 @@ class MapboxWrapper extends LitElement {
             console.log('Something went wrong, so catching error');
             console.log(e);
         }
+
+        // The page layout may not be ready yet, so follow the size of the element
+        new ResizeObserver(() => this.map?.resize()).observe(this);
 
         if (this.isAddFullScreenControl) {
             this.addFullScreenControl();
