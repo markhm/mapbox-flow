@@ -1,34 +1,34 @@
 package mapboxflow.elemental.json;
 
-import elemental.json.Json;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 public class SourceHelper {
-    public static JsonObject createSource() {
-        JsonObject source = Json.createObject();
+    public static ObjectNode createSource() {
+        ObjectNode source = JsonNodeFactory.instance.objectNode();
         source.put("type", "geojson");
 
         return source;
     }
 
-    public void setType(JsonObject source, String type) {
+    public void setType(ObjectNode source, String type) {
         source.put("type", type);
     }
 
-    public void setId(JsonObject source, String id) {
+    public void setId(ObjectNode source, String id) {
         source.put("id", id);
     }
 
-    public String getId(JsonObject source) {
-        return source.getString("id");
+    public String getId(ObjectNode source) {
+        return source.get("id").asString();
     }
 
 
-    public void setData(JsonObject source, JsonObject data) {
-        source.put("data", data);
+    public void setData(ObjectNode source, ObjectNode data) {
+        source.set("data", data);
     }
 
-    public JsonObject getData(JsonObject source) {
-        return source.getObject("data");
+    public ObjectNode getData(ObjectNode source) {
+        return (ObjectNode) source.get("data");
     }
 }

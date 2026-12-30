@@ -8,7 +8,7 @@ import com.github.markhm.mapbox.util.ViewUtil;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -103,7 +103,7 @@ public class DemoView extends VerticalLayout {
         Button zoomWorld = new Button("World", e -> mapboxMap.flyTo(GeoLocation.Center, 1));
         Button zoomToLevel16 = new Button("Zoom in", e -> mapboxMap.zoomTo(16));
 
-        Label leadingLabel = new Label("Zoom to: ");
+        NativeLabel leadingLabel = new NativeLabel("Zoom to: ");
         leadingLabel.setWidth(LEADING_WIDTH);
 
         horizontalLayout.add(leadingLabel, zoomTurku, zoomCopenhagen, zoomAmsterdam, zoomParis, zoomNewYork, zoomWorld, zoomToLevel16);
@@ -145,7 +145,7 @@ public class DemoView extends VerticalLayout {
         Button addCoordinatesButton = new Button("Coordinate listener", e -> mapboxMap.activatePointerLocation());
         // Button removeCoordinatesButton = new Button("Remove", e -> mapboxMap.deactivateListeners());
 
-        Label leadingLabel = new Label("Controls: ");
+        NativeLabel leadingLabel = new NativeLabel("Controls: ");
         leadingLabel.setWidth(LEADING_WIDTH);
 
         InfoBox infoBox = new InfoBox();
@@ -176,7 +176,7 @@ public class DemoView extends VerticalLayout {
 //            layerSelectBox.addLayer("circle_animation");
 //        });
 
-        Label leadingLabel = new Label("Animations: ");
+        NativeLabel leadingLabel = new NativeLabel("Animations: ");
         leadingLabel.setWidth(LEADING_WIDTH);
 
         // animationsButtons.add(leadingLabel, turkuNewYork, startAnimation);

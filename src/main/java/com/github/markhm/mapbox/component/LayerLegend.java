@@ -2,7 +2,7 @@ package com.github.markhm.mapbox.component;
 
 import com.github.markhm.mapbox.util.ViewUtil;
 import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
@@ -13,8 +13,8 @@ public class LayerLegend extends VerticalLayout {
         add("(multiplicer med 1000)");
     }
 
-    private Label getColorBox(String color, double opacity) {
-        Label colorBox = new Label("️");
+    private NativeLabel getColorBox(String color, double opacity) {
+        NativeLabel colorBox = new NativeLabel("️");
         colorBox.getElement().setProperty("innerHTML", "&block;");
         colorBox.setWidth("5px");
         colorBox.setHeight("5px");
@@ -30,9 +30,9 @@ public class LayerLegend extends VerticalLayout {
     public void addLegendLine(int from, int to, String color, double opacity) {
         HorizontalLayout legendLine = new HorizontalLayout();
 
-        Label colorBox = getColorBox(color, opacity);
+        NativeLabel colorBox = getColorBox(color, opacity);
 
-        Label fromToLabel = new Label(from / 1000 + " - " + to / 1000);
+        NativeLabel fromToLabel = new NativeLabel(from / 1000 + " - " + to / 1000);
         legendLine.add(colorBox, ViewUtil.horizontalWhiteSpace(5), fromToLabel);
 
         add(legendLine);
@@ -41,9 +41,9 @@ public class LayerLegend extends VerticalLayout {
     public void addLegendLineFrom(int from, String color, double opacity) {
         HorizontalLayout legendLine = new HorizontalLayout();
 
-        Label colorBox = getColorBox(color, opacity);
+        NativeLabel colorBox = getColorBox(color, opacity);
 
-        Label fromToLabel = new Label(from / 1000 + " - ");
+        NativeLabel fromToLabel = new NativeLabel(from / 1000 + " - ");
         legendLine.add(colorBox, ViewUtil.horizontalWhiteSpace(5), fromToLabel);
 
         add(legendLine);
@@ -52,9 +52,9 @@ public class LayerLegend extends VerticalLayout {
     public void addLegendLineTo(int to, String color, double opacity) {
         HorizontalLayout legendLine = new HorizontalLayout();
 
-        Label colorBox = getColorBox(color, opacity);
+        NativeLabel colorBox = getColorBox(color, opacity);
 
-        Label fromToLabel = new Label(" - " + to / 1000);
+        NativeLabel fromToLabel = new NativeLabel(" - " + to / 1000);
         legendLine.add(colorBox, ViewUtil.horizontalWhiteSpace(5), fromToLabel);
 
         add(legendLine);

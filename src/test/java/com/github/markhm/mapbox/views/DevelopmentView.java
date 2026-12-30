@@ -12,8 +12,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.VaadinServletService;
-import elemental.json.Json;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 import mapboxflow.elemental.json.*;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -32,7 +32,7 @@ public class DevelopmentView extends VerticalLayout {
     private VerticalLayout content = new VerticalLayout();
 
 //    private PaperSlider slider = null;
-//    private Label sliderValue = null;
+//    private NativeLabel sliderValue = null;
 
     public DevelopmentView() {
         setAlignItems(Alignment.CENTER);
@@ -85,7 +85,7 @@ public class DevelopmentView extends VerticalLayout {
 
 //    private void renderSlider(VerticalLayout content)
 //    {
-//        sliderValue = new Label("Slider value  ");
+//        sliderValue = new NativeLabel("Slider value  ");
 //        slider = new PaperSlider(0, 100, 50);
 //        slider.addValueChangeListener(e -> sliderValue.setText("Slide value: "+e.getValue()));
 //
@@ -114,13 +114,13 @@ public class DevelopmentView extends VerticalLayout {
     }
 
     public void addPolygonLayer() {
-        JsonObject polygonLayer = LayerHelper.createLayer("polygon", LayerHelper.Type.fill);
-        JsonObject paint = PaintHelper.createPaint(PaintHelper.Type.fill);
+        ObjectNode polygonLayer = LayerHelper.createLayer("polygon", LayerHelper.Type.fill);
+        ObjectNode paint = PaintHelper.createPaint(PaintHelper.Type.fill);
         paint.put("fill-color", Color.RED_LINE.toString());
         paint.put("fill-opacity", 0.5);
-        polygonLayer.put("paint", paint);
+        polygonLayer.set("paint", paint);
 
-        JsonObject geometry = GeometryHelper.createGeometry(GeometryHelper.Type.Polygon);
+        ObjectNode geometry = GeometryHelper.createGeometry(GeometryHelper.Type.Polygon);
 
         List<List<Double>> coordinates = new ArrayList<>();
         coordinates.add(GeoLocation.Bermuda_1_Florida.getCoordList());
@@ -129,72 +129,72 @@ public class DevelopmentView extends VerticalLayout {
 
         GeometryHelper.setCoordinates(geometry, coordinates);
 
-        JsonObject data = DataHelper.createData(DataHelper.Type.single);
+        ObjectNode data = DataHelper.createData(DataHelper.Type.single);
         FeatureHelper.createFeature("Feature", PropertiesHelper.createProperties(), geometry);
-        data.put("geometry", geometry);
+        data.set("geometry", geometry);
 
-        JsonObject source = SourceHelper.createSource();
-        source.put("data", data);
+        ObjectNode source = SourceHelper.createSource();
+        source.set("data", data);
 
-        polygonLayer.put("source", source);
+        polygonLayer.set("source", source);
 
-        log.info("polygonLayer: " + polygonLayer.toJson());
+        log.info("polygonLayer: " + polygonLayer.toString());
 
         mapboxMap.addLayer(polygonLayer);
     }
 
     public void addLineLayer(String filename) {
-        JsonObject lineLayer = LayerHelper.createLayer("route_line", LayerHelper.Type.line);
+        ObjectNode lineLayer = LayerHelper.createLayer("route_line", LayerHelper.Type.line);
 
-        JsonObject paint = PaintHelper.createPaint(PaintHelper.Type.line, Color.RED_LINE, 3);
-        lineLayer.put("paint", paint);
+        ObjectNode paint = PaintHelper.createPaint(PaintHelper.Type.line, Color.RED_LINE, 3);
+        lineLayer.set("paint", paint);
 
         Geometry geometry = DirectionsResponseLoader.createDirectionsResponseFrom(filename).getRoutes().get(0).getGeometry();
 
-        JsonObject geometryObject = Json.createObject();
+        ObjectNode geometryObject = JsonNodeFactory.instance.objectNode();
         geometryObject.put("type", "LineString");
-        geometryObject.put("coordinates", GeometryHelper.toJsonArray(geometry.getCoordinates()));
+        geometryObject.set("coordinates", GeometryHelper.toJsonArray(geometry.getCoordinates()));
 
-        JsonObject source = SourceHelper.createSource();
+        ObjectNode source = SourceHelper.createSource();
 
-        JsonObject data = DataHelper.createData(DataHelper.Type.single);
-        source.put("data", data);
+        ObjectNode data = DataHelper.createData(DataHelper.Type.single);
+        source.set("data", data);
 
-        JsonObject feature = FeatureHelper.createFeature("LineString", PropertiesHelper.createProperties(), geometryObject);
+        ObjectNode feature = FeatureHelper.createFeature("LineString", PropertiesHelper.createProperties(), geometryObject);
         DataHelper.addFeature(data, feature);
 
-        lineLayer.put("source", source);
+        lineLayer.set("source", source);
 
         mapboxMap.addLayer(lineLayer);
     }
 
     public void addSymbolLayer() {
-        JsonObject layer = LayerHelper.createLayer("test", LayerHelper.Type.symbol);
+        ObjectNode layer = LayerHelper.createLayer("test", LayerHelper.Type.symbol);
 
-        JsonObject mapboxDCProperties = PropertiesHelper.createProperties("bank", "National Bank", MapboxSprite.Bank.toString());
+        ObjectNode mapboxDCProperties = PropertiesHelper.createProperties("bank", "National Bank", MapboxSprite.Bank.toString());
         mapboxDCProperties.put("color", Color.NAVY_BLUE.toString());
         GeoLocation mapboxDCLocation = new GeoLocation(38.913188059745586, -77.03238901390978);
-        JsonObject mapboxDCFeature = FeatureHelper.createFeature("Feature", mapboxDCProperties, mapboxDCLocation);
+        ObjectNode mapboxDCFeature = FeatureHelper.createFeature("Feature", mapboxDCProperties, mapboxDCLocation);
         LayerHelper.addFeature(layer, mapboxDCFeature);
 
-        JsonObject mapboxDangerProperties = PropertiesHelper.createProperties("danger", "Danger", MapboxSprite.Fire_Station.toString());
+        ObjectNode mapboxDangerProperties = PropertiesHelper.createProperties("danger", "Danger", MapboxSprite.Fire_Station.toString());
         mapboxDangerProperties.put("color", Color.RED.toString());
         GeoLocation mapboxDangerLocation = new GeoLocation(-20, 30);
-        JsonObject mapboxDangerFeature = FeatureHelper.createFeature("Feature", mapboxDangerProperties, mapboxDangerLocation);
+        ObjectNode mapboxDangerFeature = FeatureHelper.createFeature("Feature", mapboxDangerProperties, mapboxDangerLocation);
         LayerHelper.addFeature(layer, mapboxDangerFeature);
 
-        JsonObject mapboxSFProperties = PropertiesHelper.createProperties("helicopter", "Helicopter Haven", MapboxSprite.Helicopter.toString());
+        ObjectNode mapboxSFProperties = PropertiesHelper.createProperties("helicopter", "Helicopter Haven", MapboxSprite.Helicopter.toString());
         mapboxSFProperties.put("color", Color.RED.toString());
         GeoLocation mapboxSFLocation = new GeoLocation(37.776, -122.414);
-        JsonObject mapboxSFFeature = FeatureHelper.createFeature("Feature", mapboxSFProperties, mapboxSFLocation);
+        ObjectNode mapboxSFFeature = FeatureHelper.createFeature("Feature", mapboxSFProperties, mapboxSFLocation);
         LayerHelper.addFeature(layer, mapboxSFFeature);
 
         // https://stackoverflow.com/questions/33838802/mapbox-gl-change-icon-color
         // https://github.com/mapbox/maki/blob/b0060646e28507037e71edf049a17fab470a0080/sdf-render.js
         // https://github.com/mapbox/spritezero
 
-//        JsonObject paint = PaintHelper.createPaint(PaintHelper.Type.symbol);
-//        JsonArray array = Json.createArray();
+//        ObjectNode paint = PaintHelper.createPaint(PaintHelper.Type.symbol);
+//        ArrayNode array = JsonNodeFactory.instance.arrayNode();
 //        array.set(0, "get");
 //        array.set(1, "color");
 //        paint.put("icon-color", array);
@@ -225,16 +225,16 @@ public class DevelopmentView extends VerticalLayout {
     }
 
     private void renderDynamicLayer() {
-        JsonObject polygonLayer = LayerHelper.createLayer("polygon", LayerHelper.Type.fill);
-        JsonObject paint = PaintHelper.createPaint(PaintHelper.Type.fill);
+        ObjectNode polygonLayer = LayerHelper.createLayer("polygon", LayerHelper.Type.fill);
+        ObjectNode paint = PaintHelper.createPaint(PaintHelper.Type.fill);
         paint.put("fill-color", Color.RED_LINE.toString());
         paint.put("fill-opacity", 0.5);
-        polygonLayer.put("paint", paint);
+        polygonLayer.set("paint", paint);
 
-        JsonObject source = SourceHelper.createSource();
+        ObjectNode source = SourceHelper.createSource();
         source.put("data", "/data");
 
-        polygonLayer.put("source", source);
+        polygonLayer.set("source", source);
 
         mapboxMap.addLayer(polygonLayer);
     }

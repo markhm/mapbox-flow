@@ -1,11 +1,11 @@
 package mapboxflow.elemental.json;
 
-import elemental.json.Json;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 public class PropertiesHelper {
-    public static JsonObject createProperties(String id, String title, String icon) {
-        JsonObject properties = Json.createObject();
+    public static ObjectNode createProperties(String id, String title, String icon) {
+        ObjectNode properties = JsonNodeFactory.instance.objectNode();
 
         properties.put("id", id);
         properties.put("title", title);
@@ -14,8 +14,8 @@ public class PropertiesHelper {
         return properties;
     }
 
-    public static JsonObject createProperties() {
-        JsonObject properties = Json.createObject();
+    public static ObjectNode createProperties() {
+        ObjectNode properties = JsonNodeFactory.instance.objectNode();
         return properties;
     }
 }

@@ -2,14 +2,14 @@ package com.github.markhm.mapbox.controller;
 
 import com.github.markhm.mapbox.GeoLocation;
 import com.github.markhm.mapbox.util.Color;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.ObjectNode;
 import mapboxflow.elemental.json.*;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ public class ExampleDataController extends HttpServlet {
 
 
     private String getDataExample() {
-        JsonObject geometry = GeometryHelper.createGeometry(GeometryHelper.Type.Polygon);
+        ObjectNode geometry = GeometryHelper.createGeometry(GeometryHelper.Type.Polygon);
 
         List<List<Double>> coordinates = new ArrayList<>();
 
@@ -49,12 +49,12 @@ public class ExampleDataController extends HttpServlet {
 
         GeometryHelper.setCoordinates(geometry, coordinates);
 
-        JsonObject data = DataHelper.createData(DataHelper.Type.single);
+        ObjectNode data = DataHelper.createData(DataHelper.Type.single);
         FeatureHelper.createFeature("Feature", PropertiesHelper.createProperties(), geometry);
-        data.put("geometry", geometry);
+        data.set("geometry", geometry);
 
-        JsonObject source = SourceHelper.createSource();
-        source.put("data", data);
+        ObjectNode source = SourceHelper.createSource();
+        source.set("data", data);
 
         return data.toString();
     }

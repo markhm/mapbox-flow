@@ -6,7 +6,7 @@ import com.vaadin.flow.component.*;
 import com.vaadin.flow.component.dependency.*;
 import com.vaadin.flow.component.littemplate.LitTemplate;
 import com.vaadin.flow.component.page.PendingJavaScriptResult;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.ObjectNode;
 import mapboxflow.jsonobject.layer.*;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -60,7 +60,7 @@ public class MapboxMap extends LitTemplate implements HasSize, HasStyle, HasThem
         return getElement().executeJs(command);
     }
 
-    public PendingJavaScriptResult addLayer(JsonObject layer) {
+    public PendingJavaScriptResult addLayer(ObjectNode layer) {
         return getElement().executeJs("this.map.addLayer($0);", layer);
     }
 
@@ -75,7 +75,7 @@ public class MapboxMap extends LitTemplate implements HasSize, HasStyle, HasThem
         return getElement().executeJs("this.map.addLayer(" + layer.toString() + ");");
     }
 
-    public PendingJavaScriptResult addSource(String sourceId, JsonObject source) {
+    public PendingJavaScriptResult addSource(String sourceId, ObjectNode source) {
         PendingJavaScriptResult result = null;
 
         if (!sourcesInUse.keySet().contains(sourceId)) {

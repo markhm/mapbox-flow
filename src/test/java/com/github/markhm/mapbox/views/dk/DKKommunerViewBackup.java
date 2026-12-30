@@ -6,12 +6,12 @@ import com.github.markhm.mapbox.util.AccessToken;
 import com.github.markhm.mapbox.util.ViewUtil;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Route;
-import elemental.json.Json;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 import mapboxflow.jsonobject.layer.Layer;
 import mapboxflow.jsonobject.layer.Paint;
 import mapboxflow.jsonobject.layer.Source;
@@ -83,7 +83,7 @@ public class DKKommunerViewBackup extends VerticalLayout {
 
         Button zoomDenmark = new Button("Denmark", e -> mapboxMap.flyTo(GeoLocation.InitialView_Denmark, 6));
 
-        horizontalLayout.add(new Label("Zoom til:"), zoomAarhus, zoomAalborg, zoomBornholm, zoomCopenhagen, zoomSkagen, zoomOdense, ViewUtil.horizontalWhiteSpace(15), zoomDenmark);
+        horizontalLayout.add(new NativeLabel("Zoom til:"), zoomAarhus, zoomAalborg, zoomBornholm, zoomCopenhagen, zoomSkagen, zoomOdense, ViewUtil.horizontalWhiteSpace(15), zoomDenmark);
 
         return horizontalLayout;
     }
@@ -93,7 +93,7 @@ public class DKKommunerViewBackup extends VerticalLayout {
         defaultButtons.setAlignItems(Alignment.CENTER);
 
         Button addWireframe = new Button("Trådramme", e -> addWireframeLayer("wireframe"));
-        Button addWireframeviaJson = new Button("Trådramme via JsonObject", e -> addWireframeViaJson("wireframe"));
+        Button addWireframeviaJson = new Button("Trådramme via ObjectNode", e -> addWireframeViaJson("wireframe"));
         Button removeWireframe = new Button("Fjern trådramme", e -> removeSelectionLayer("wireframe"));
 
         // Button addSelection = new Button("Udvalgte kommuner", e -> addSelectionLayer());
@@ -101,7 +101,7 @@ public class DKKommunerViewBackup extends VerticalLayout {
 
         Button addData = new Button("Add service usage data", e -> addServiceUsageData());
 
-        defaultButtons.add(new Label("Tilføj:"), addWireframe, addWireframeviaJson, removeWireframe,
+        defaultButtons.add(new NativeLabel("Tilføj:"), addWireframe, addWireframeviaJson, removeWireframe,
                 ViewUtil.horizontalWhiteSpace(15), removeSelection, ViewUtil.horizontalWhiteSpace(15),
                 addData);
 
@@ -130,7 +130,7 @@ public class DKKommunerViewBackup extends VerticalLayout {
 
         Button addSelectionRandom = new Button("Selection Random", e -> addSelectionLayerRandom());
 
-        selectionButtons.add(new Label("Tilføj:"),
+        selectionButtons.add(new NativeLabel("Tilføj:"),
                 addSelection_1, addSelection_2, addSelection_3, addSelection_4, addSelection_5, addSelection_6, addSelection_7,
                 ViewUtil.horizontalWhiteSpace(15), addSelectionRandom);
 
@@ -188,7 +188,7 @@ public class DKKommunerViewBackup extends VerticalLayout {
 
 
     private void addWireframeViaJson(String layerId) {
-        JsonObject layer = Json.createObject();
+        ObjectNode layer = JsonNodeFactory.instance.objectNode();
         layer.put("id", layerId);
         layer.put("type", "line");
 
@@ -198,11 +198,11 @@ public class DKKommunerViewBackup extends VerticalLayout {
             sourceAlreadyAdded = true;
         }
 
-        JsonObject paint = Json.createObject();
+        ObjectNode paint = JsonNodeFactory.instance.objectNode();
         paint.put("line-color", "#ff69b4");
         paint.put("line-width", 1);
 
-        layer.put("paint", paint);
+        layer.set("paint", paint);
         layer.put("source", "danske-kommuner");
         layer.put("source-layer", "Danske_Kommuner");
 

@@ -7,7 +7,7 @@ import com.github.markhm.mapbox.util.ColorPalette;
 import com.github.markhm.mapbox.util.ViewUtil;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Route;
@@ -88,7 +88,7 @@ public class DKKommunerView extends VerticalLayout {
 
         Button zoomDenmark = new Button("Denmark", e -> mapboxMap.flyTo(GeoLocation.InitialView_Denmark, 6));
 
-        horizontalLayout.add(new Label("Zoom til:"), zoomAarhus, zoomAalborg, zoomBornholm, zoomCopenhagen, zoomSkagen, zoomOdense, ViewUtil.horizontalWhiteSpace(15), zoomDenmark);
+        horizontalLayout.add(new NativeLabel("Zoom til:"), zoomAarhus, zoomAalborg, zoomBornholm, zoomCopenhagen, zoomSkagen, zoomOdense, ViewUtil.horizontalWhiteSpace(15), zoomDenmark);
 
         return horizontalLayout;
     }
@@ -103,7 +103,7 @@ public class DKKommunerView extends VerticalLayout {
         Button addSelection = new Button("Add layers", e -> addServiceUsageLayers());
         Button removeSelection = new Button("Remove layers", e -> removeServiceUsageLayers());
 
-        defaultButtons.add(new Label("Add:"), addWireframe, removeWireframe,
+        defaultButtons.add(new NativeLabel("Add:"), addWireframe, removeWireframe,
                 ViewUtil.horizontalWhiteSpace(15), addSelection, removeSelection);
 
         return defaultButtons;
