@@ -2,30 +2,30 @@ package com.github.markhm.mapbox.util;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
-import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.page.Page;
 
 
 public class ViewUtil {
-    public static Label verticalWhitespace(int height) {
+    public static NativeLabel verticalWhitespace(int height) {
         return verticalWhitespace(height + "pt");
     }
 
-    public static Label verticalWhitespace(String height) {
-        Label whiteSpace = new Label("");
+    public static NativeLabel verticalWhitespace(String height) {
+        NativeLabel whiteSpace = new NativeLabel("");
         whiteSpace.setHeight(height);
         whiteSpace.setVisible(true);
         return whiteSpace;
     }
 
-    public static Label horizontalWhiteSpace(int width) {
+    public static NativeLabel horizontalWhiteSpace(int width) {
         return horizontalWhiteSpace(width + "pt");
     }
 
-    public static Label horizontalWhiteSpace(String height) {
-        Label whiteSpace = new Label("");
+    public static NativeLabel horizontalWhiteSpace(String height) {
+        NativeLabel whiteSpace = new NativeLabel("");
         whiteSpace.setWidth(height);
         whiteSpace.setVisible(true);
         return whiteSpace;
@@ -49,7 +49,7 @@ public class ViewUtil {
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
         layout.setWidth(width + "px");
         for (String textItem : text) {
-            layout.add(new Label(textItem));
+            layout.add(new NativeLabel(textItem));
         }
 
         return layout;

@@ -1,8 +1,5 @@
 package com.github.markhm.mapbox;
 
-import elemental.json.JsonObject;
-import elemental.json.JsonValue;
-import elemental.json.impl.JsonUtil;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

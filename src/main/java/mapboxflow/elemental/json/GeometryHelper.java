@@ -1,52 +1,52 @@
 package mapboxflow.elemental.json;
 
-import elemental.json.Json;
-import elemental.json.JsonArray;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.util.List;
 
 public class GeometryHelper {
-    public static JsonObject createGeometry(Type type) {
-        JsonObject geometry = Json.createObject();
+    public static ObjectNode createGeometry(Type type) {
+        ObjectNode geometry = JsonNodeFactory.instance.objectNode();
         geometry.put("type", type.toString());
 
         return geometry;
     }
 
-    public static void setCoordinates(JsonObject geometry, List<List<Double>> coordinatesList) {
-        JsonArray coordinatesListArray = toJsonArray(coordinatesList);
+    public static void setCoordinates(ObjectNode geometry, List<List<Double>> coordinatesList) {
+        ArrayNode coordinatesListArray = toJsonArray(coordinatesList);
 
-        String type = geometry.getString("type");
+        String type = geometry.get("type").asString();
 
         if (type.equals(Type.LineString.toString())) {
-            geometry.put("coordinates", coordinatesListArray);
+            geometry.set("coordinates", coordinatesListArray);
         } else if (type.equals(Type.Polygon.toString())) {
-            JsonArray polygonArray = Json.createArray();
-            polygonArray.set(0, coordinatesListArray);
+            ArrayNode polygonArray = JsonNodeFactory.instance.arrayNode();
+            polygonArray.insert(0, coordinatesListArray);
 
-            geometry.put("coordinates", polygonArray);
+            geometry.set("coordinates", polygonArray);
         }
     }
 
-    public static JsonArray toJsonArray(List<List<Double>> coordinatesList) {
-        JsonArray coordinatesListArray = Json.createArray();
+    public static ArrayNode toJsonArray(List<List<Double>> coordinatesList) {
+        ArrayNode coordinatesListArray = JsonNodeFactory.instance.arrayNode();
 
         if (coordinatesList.size() == 1) {
             List<Double> coordinates = coordinatesList.get(0);
             for (int j = 0; j < coordinates.size(); j++) {
                 double coordinateElement = coordinates.get(j);
-                coordinatesListArray.set(j, coordinateElement);
+                coordinatesListArray.insert(j, coordinateElement);
             }
         } else {
             for (int i = 0; i < coordinatesList.size(); i++) {
-                JsonArray coordinatesArray = Json.createArray();
+                ArrayNode coordinatesArray = JsonNodeFactory.instance.arrayNode();
                 List<Double> coordinates = coordinatesList.get(i);
                 for (int j = 0; j < coordinates.size(); j++) {
                     double coordinateElement = coordinates.get(j);
-                    coordinatesArray.set(j, coordinateElement);
+                    coordinatesArray.insert(j, coordinateElement);
                 }
-                coordinatesListArray.set(i, coordinatesArray);
+                coordinatesListArray.insert(i, coordinatesArray);
             }
         }
 

@@ -1,24 +1,24 @@
 package mapboxflow.elemental.json;
 
-import elemental.json.Json;
-import elemental.json.JsonArray;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 public class LayerHelper {
-    public static JsonObject createLayer(String id, Type type) {
-        JsonObject layer = Json.createObject();
+    public static ObjectNode createLayer(String id, Type type) {
+        ObjectNode layer = JsonNodeFactory.instance.objectNode();
         layer.put("id", id);
         layer.put("type", type.toString());
 
-        JsonObject layout = Json.createObject();
+        ObjectNode layout = JsonNodeFactory.instance.objectNode();
 
         addLayoutType(layout, type);
-        layer.put("layout", layout);
+        layer.set("layout", layout);
 
         return layer;
     }
 
-    public static void addLayoutType(JsonObject layout, Type type) {
+    public static void addLayoutType(ObjectNode layout, Type type) {
         if (type.equals(Type.line)) {
             initiateLine(layout);
         } else if (type.equals(Type.symbol)) {
@@ -30,64 +30,64 @@ public class LayerHelper {
         }
     }
 
-    private static void initiateFill(JsonObject layout) {
+    private static void initiateFill(ObjectNode layout) {
         // nothing prescribed
     }
 
 
-    private static void initiateLine(JsonObject layout) {
+    private static void initiateLine(ObjectNode layout) {
         layout.put("line-join", "round");
         layout.put("line-cap", "round");
     }
 
-    private static void initiateSymbol(JsonObject layout) {
-        JsonArray iconImageArray = Json.createArray();
-        iconImageArray.set(0, "concat");
+    private static void initiateSymbol(ObjectNode layout) {
+        ArrayNode iconImageArray = JsonNodeFactory.instance.arrayNode();
+        iconImageArray.insert(0, "concat");
 
-        JsonArray innerIconImageArray = Json.createArray();
-        innerIconImageArray.set(0, "get");
-        innerIconImageArray.set(1, "icon");
-        iconImageArray.set(1, innerIconImageArray);
-        iconImageArray.set(2, "-15");
-        layout.put("icon-image", iconImageArray);
+        ArrayNode innerIconImageArray = JsonNodeFactory.instance.arrayNode();
+        innerIconImageArray.insert(0, "get");
+        innerIconImageArray.insert(1, "icon");
+        iconImageArray.insert(1, innerIconImageArray);
+        iconImageArray.insert(2, "-15");
+        layout.set("icon-image", iconImageArray);
 
-        JsonArray textFieldArray = Json.createArray();
-        textFieldArray.set(0, "get");
-        textFieldArray.set(1, "title");
+        ArrayNode textFieldArray = JsonNodeFactory.instance.arrayNode();
+        textFieldArray.insert(0, "get");
+        textFieldArray.insert(1, "title");
 
-        layout.put("text-field", textFieldArray);
+        layout.set("text-field", textFieldArray);
 
-        JsonArray textFontArray = Json.createArray();
-        textFontArray.set(0, "Open Sans Semibold");
+        ArrayNode textFontArray = JsonNodeFactory.instance.arrayNode();
+        textFontArray.insert(0, "Open Sans Semibold");
 //            textFontArray.put(1, "Open Sans Semibold");
         // textFontArray.put(1, "Arial Unicode MS Bold");
-        layout.put("text-font", textFontArray);
+        layout.set("text-font", textFontArray);
         // put("text-font", "Open Sans Semibold");
 
-        JsonArray textOffsetArray = Json.createArray();
-        textOffsetArray.set(0, 0);
-        textOffsetArray.set(1, 0.7);
-        layout.put("text-offset", textOffsetArray);
+        ArrayNode textOffsetArray = JsonNodeFactory.instance.arrayNode();
+        textOffsetArray.insert(0, 0);
+        textOffsetArray.insert(1, 0.7);
+        layout.set("text-offset", textOffsetArray);
         layout.put("text-anchor", "top");
     }
 
-    public static void addFeature(JsonObject layer, JsonObject feature) {
+    public static void addFeature(ObjectNode layer, ObjectNode feature) {
         // source
-        JsonObject source = getSource(layer);
-        JsonObject data = source.getObject("data");
+        ObjectNode source = getSource(layer);
+        ObjectNode data = (ObjectNode) source.get("data");
         if (data == null) {
             data = DataHelper.createData(DataHelper.Type.collection);
-            source.put("data", data);
+            source.set("data", data);
         }
         DataHelper.addFeature(data, feature);
     }
 
-    public static JsonObject getSource(JsonObject layer) {
-        JsonObject source = layer.getObject("source");
+    public static ObjectNode getSource(ObjectNode layer) {
+        ObjectNode source = (ObjectNode) layer.get("source");
 
         if (source == null) {
             source = SourceHelper.createSource();
-            layer.put("source", source);
+            layer.set("source", source);
         }
 
         return source;

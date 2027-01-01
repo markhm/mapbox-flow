@@ -2,8 +2,8 @@ package elemental.json.test;
 
 import com.github.markhm.mapbox.GeoLocation;
 import com.github.markhm.mapbox.MapboxOptions;
-import elemental.json.Json;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ public class CreateJsonTest {
 
     @Test
     public void testCreateElement() {
-        JsonObject jsonObject = Json.createObject();
+        ObjectNode jsonObject = JsonNodeFactory.instance.objectNode();
 
         jsonObject.put(MapboxOptions.OptionType.container.toString(), "map");
         jsonObject.put(MapboxOptions.OptionType.style.toString(), "mapbox://styles/mapbox/streets-v11");

@@ -1,20 +1,20 @@
 package mapboxflow.elemental.json;
 
 import com.github.markhm.mapbox.util.Color;
-import elemental.json.Json;
-import elemental.json.JsonArray;
-import elemental.json.JsonObject;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 public class PaintHelper {
-    public static JsonObject createPaint(Type type) {
-        JsonObject paint = Json.createObject();
+    public static ObjectNode createPaint(Type type) {
+        ObjectNode paint = JsonNodeFactory.instance.objectNode();
         // paint.put("type", type.toString());
 
         return paint;
     }
 
-    public static JsonObject createPaint(Type type, Color color, int lineWidth) {
-        JsonObject paint = createPaint(type);
+    public static ObjectNode createPaint(Type type, Color color, int lineWidth) {
+        ObjectNode paint = createPaint(type);
 
         setLineColor(paint, color);
         setLineWidth(paint, lineWidth);
@@ -22,27 +22,27 @@ public class PaintHelper {
         return paint;
     }
 
-    public static void setLineWidth(JsonObject paint, int lineWidth) {
+    public static void setLineWidth(ObjectNode paint, int lineWidth) {
         paint.put("line-width", lineWidth);
     }
 
-    public static void setFillOpacity(JsonObject paint, double fillOpacity) {
+    public static void setFillOpacity(ObjectNode paint, double fillOpacity) {
         paint.put("fill-opacity", fillOpacity);
     }
 
-    public static void setFillColor(JsonObject paint, Color color) {
+    public static void setFillColor(ObjectNode paint, Color color) {
         paint.put("fill-color", color.getHexValue());
     }
 
-    public static void setFillColor(JsonObject paint, JsonArray array) {
-        paint.put("fill-color", array);
+    public static void setFillColor(ObjectNode paint, ArrayNode array) {
+        paint.set("fill-color", array);
     }
 
-    public static void setLineColor(JsonObject paint, Color color) {
+    public static void setLineColor(ObjectNode paint, Color color) {
         paint.put("line-color", color.getHexValue());
     }
 
-    public static void setLineColor(JsonObject paint, String colorHexValue) {
+    public static void setLineColor(ObjectNode paint, String colorHexValue) {
         paint.put("line-color", colorHexValue);
     }
 
